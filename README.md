@@ -19,7 +19,13 @@ Below are short describtions off all topics.
 
 	Board : Control Board Antminer 
 
-	FPGA programming area quite specific and the entry threshold is high compared to classical programming. This is due to the fact that this area is at the intersection of physical hardware, digital electronics, and high-level abstractions. Consequently, one of the first barriers is the lack of a physical board. To begin with, I suggest using a cheap debugging tool to simply try it out, and if you find it useful, you can purchase something more expensive and functional. For start I recommend Antminer Control Board with Zynq-7000.
+	FPGA programming area quite specific and the entry threshold is high compared to classical
+	 programming. This is due to the fact that this area is at the intersection of physical 
+	 hardware, digital electronics, and high-level abstractions. Consequently, one of the first 
+	 barriers is the lack of a physical board. To begin with, I suggest using a cheap debugging 
+	 tool to simply try it out, and if you find it useful, you can purchase something more 
+	 expensive and functional. For start I recommend Antminer Control Board with Zynq-7000.
+
 
 	Lesson 1 is about how to set cheap board for developing on FPGA
 
@@ -53,7 +59,8 @@ Below are short describtions off all topics.
 	
 	Board : Control Board Antminer / Any another Zynq: easy to portate
 
-	UART is the most popular hardware interface and it pretty much easy. So in this lesson we implement uart controller to project
+	UART is the most popular hardware interface and it pretty much easy. So in this lesson we 
+	implement uart controller to project
 
 	Video - https://www.youtube.com/watch?v=eDEIS3RBvag&t=417s
 
@@ -69,7 +76,8 @@ Below are short describtions off all topics.
 
 	Board : Dont need
 
-	Simulation is the one of the base things in hardware design. The point is to test your code without bitstream.
+	Simulation is the one of the base things in hardware design. The point is to test your code 
+	without bitstream.
 
 	Video - https://www.youtube.com/watch?v=51ZHFiyqV3Y
 
@@ -77,7 +85,8 @@ Below are short describtions off all topics.
 
 	Board : Control Board Antminer / Any another Zynq: easy to portate
 
-	Next usual way to transfer data after uart is ethernet. In this lesson we set nessesary settings in PS, and make project in soft with lwip
+	Next usual way to transfer data after uart is ethernet. In this lesson we set nessesary 
+	settings in PS, and make project in soft with lwip
 
 	Video - https://www.youtube.com/watch?v=vWnD2-_6i9g
 
@@ -93,7 +102,8 @@ Below are short describtions off all topics.
 
 	Board : Control Board Antminer / Any another Zynq: easy to portate
 
-	First complex lesson is about to configure Linux on zynq. No petalinux, only all controlled parts of the system
+	First complex lesson is about to configure Linux on zynq. No petalinux, only all controlled 
+	parts of the system
 
 	Video - https://www.youtube.com/watch?v=K5dUSImnROY
 
@@ -117,7 +127,8 @@ Below are short describtions off all topics.
 
 	Board : Control Board Antminer / Any another Zynq: easy to portate
 
-	It is possible to make develop process more cheap. In this lesson I will show how to create programmator from rasberry pico
+	It is possible to make develop process more cheap. In this lesson I will show how to create 
+	programmator from rasberry pico
 
 	Video - https://www.youtube.com/watch?v=ule4ySkU4RU
 
@@ -126,7 +137,8 @@ Below are short describtions off all topics.
 
 	Board : Control Board Antminer / Any another Zynq: easy to portate
 
-	In this lesson we will create speed test on rtl and soft based on calc hash. This is rtl lesson, so i will comment all that i doing
+	In this lesson we will create speed test on rtl and soft based on calc hash. This is rtl 
+	lesson, so i will comment all that i doing
 
 	Video - https://www.youtube.com/watch?v=hdKe626AYe8
 
@@ -142,7 +154,8 @@ Below are short describtions off all topics.
 
 	Board : Control Board Antminer / Any another Zynq: easy to portate
 
-	This lesson is a good example of integrating different technologes, the design starts from python server, then data goes to rtl.
+	This lesson is a good example of integrating different technologes, the design starts from 
+	python server, then data goes to rtl.
 
 	Video - https://www.youtube.com/watch?v=f99MwgW2vWc
 
@@ -150,7 +163,8 @@ Below are short describtions off all topics.
 
 	Board : Control Board Antminer / Any another Zynq: easy to portate
 
-	This lesson about is how to use the flash memory. Its important case the final device doesnt start from jtag, its starts from flash.
+	This lesson about is how to use the flash memory. Its important case the final device doesnt 
+	start from jtag, its starts from flash.
 
 	Video - https://www.youtube.com/watch?v=RbmFqLcfUwI
 
@@ -158,13 +172,15 @@ Below are short describtions off all topics.
 
 	Board : dont need
 
-	Its another important part of workflow to easy make a project. And in Windows OS there is no make utility. In this lesson we will fix it
+	Its another important part of workflow to easy make a project. And in Windows OS there is no 
+	make utility. In this lesson we will fix it
 
 	Video - https://www.youtube.com/watch?v=CwynZ5ZBHjs
 
 # Lesson 19
 
-	Board : Hello FPGA /  Control Board Antminer with extend board with USB and HDMI / Any another Zynq: easy to portate
+	Board : Hello FPGA /  Control Board Antminer with extend board with USB and HDMI / Any another 
+	Zynq: easy to portate
 
 	USB is not popular interface in fpga, but its useful for embedded systems on zynq
 
@@ -172,9 +188,11 @@ Below are short describtions off all topics.
 
 # Lesson 20
 
-	Board : Hello FPGA /  Control Board Antminer with extend board with USB and HDMI / Any another Zynq: easy to portate
+	Board : Hello FPGA /  Control Board Antminer with extend board with USB and HDMI / Any another 
+	Zynq: easy to portate
 
-	Another embedded lesson. I could not find any information how to config usb wi-fi adapter on zynq, so i published this method 
+	Another embedded lesson. I could not find any information how to config usb wi-fi adapter on 
+	zynq, so i published this method 
 
 	Video - https://www.youtube.com/watch?v=6Q63CBiXzWE
 
@@ -190,4 +208,5 @@ Below are short describtions off all topics.
 
 	Board : Hello FPGA /  any Zynq with HDMI
 
-	I could not find any information how to config HDMI desktop linux on zynq. So, in this lesson i will show how to do this
+	I could not find any information how to config HDMI desktop linux on zynq. So, in this lesson 
+	i will show how to do this
