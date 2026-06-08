@@ -1,0 +1,145 @@
+https://github.com/Digilent/Zybo-base-linux
+https://adaptivesupport.amd.com/s/question/0D52E00006hplirSAA/zybo-hdmi-output-wrong-colors-rendering-on-linux?language=en_US
+https://adaptivesupport.amd.com/s/question/0D52E00006hpJPaSAM/zybo-z7-20-hdmi?language=en_US
+
+
+40000000/((800+40+128+88)×(600+1+4+23)) = 60
+148500000/((1920 + 88 + 44 +148)×(1080+4+5+36)) = 60
+
+#################RTL###############################
+
+Vivado 2017.1
+
+git clone https://github.com/digilent/vivado-library
+
+run tcl script create_project.tcl
+
+
+
+
+################DEVICE TREE########################
+
+git clone https://github.com/Xilinx/device-tree-xlnx
+cd device-tree-xlnx/
+git checkout xilinx-v2019.1
+
+	################################PCW##########################################
+
+	&usb0 {
+		usb-phy = <&usb_phy0>;
+		dr_mode = "host";
+		status = "okay";
+		usb-reset = <&gpio0 46 0>;
+	};
+
+
+	#################################SYSTEM-TOP###################################
+
+	usb_phy0: usb_phy@0 {
+		compatible = "ulpi-phy";
+		 #phy-cells = <0>;
+		reg = <0xe0002000 0x1000>;
+		view-port = <0x0170>;
+		drv-vbus;
+	};
+
+	&amba_pl {
+		encoder_0: digilent_encoder {
+			compatible = "dglnt,drm-encoder";
+			digilent,fmax = <150000>;
+		};
+	 
+		xilinx_drm {
+			compatible = "xlnx,drm";
+			xlnx,vtc = <&v_tc_out>;
+			xlnx,connector-type = "HDMIA";
+			xlnx,encoder-slave = <&encoder_0>;
+			clocks = <&axi_dynclk_0>;
+			planes {
+				xlnx,pixel-format = "xrgb8888";
+				plane0 {
+					dmas = <&axi_vdma_0 0>;
+					dma-names = "dma";
+				};
+			};
+		};
+	};
+
+
+	&axi_dynclk_0 {
+		compatible = "digilent,axi-dynclk";
+		 #clock-cells = <0>;
+		clocks = <&clkc 15>;
+	};
+
+	&axi_vdma_0 {
+		dma-ranges = <0x00000000 0x00000000 0x40000000>;
+	};
+	 
+	&v_tc_out {
+		compatible = "xlnx,v-tc-5.01.a";
+	};
+
+
+	#########################################################################
+
+
+gcc -I my_dts -E -nostdinc -undef -D__DTS__ -x assembler-with-cpp -o system.dts system-top.dts
+dtc -I dts -O dtb -o system.dtb system.dts
+cp system.dtb ../../../smart-zynq.dtb & cp system.dtb ../../../devicetree.dtb & cp system.dts ../../../smart-zynq.dts
+
+
+###############U BOOT XLNX################################
+
+
+git clone https://github.com/Xilinx/u-boot-xlnx
+cd u-boot-xlnx/
+git checkout xilinx-v2025.2
+
+
+make distclean
+export CROSS_COMPILE=arm-linux-gnueabihf-
+make xilinx_zynq_virt_defconfig
+export DEVICE_TREE="smart-zynq"
+cp ../smart-zynq.dts arch/arm/dts/ & cp ../smart-zynq.dtb arch/arm/dts/
+make
+
+############LINUX CORE############################
+
+
+UBUNTU 16 IN VIRTUAL BOX
+
+
+git clone https://github.com/Digilent/linux-digilent
+cd linux-digilent/
+git checkout digilent-v4.4
+export ARCH=arm
+export CROSS_COMPILE=arm-linux-gnueabihf-
+make ARCH=arm xilinx_zynq_defconfig menuconfig
+
+
+Device Drivers → Graphics support -> Xilinx DRM Display Port Driver
+Device Drivers → Graphics support -> Digilent VGA/HDMI DRM Encoder Driver
+Device Drivers → Common Clock Framework -> Digilent axi_dynclk Driver
+Device Drivers → Multimedia support → V4L platform devices -> Xilinx Video Timing Controller
+
+make ARCH=arm UIMAGE_LOADADDR=0x8000 uImage
+
+#################ROOTFS############################
+
+https://wiki.analog.com/resources/tools-software/linux-drivers/platforms/zynq
+
+wget http://releases.linaro.org/archive/12.12/ubuntu/vexpress/linaro-precise-ubuntu-desktop-20121124-560.tar.gz
+
+sudo tar --strip-components=3 -C /media/$USER/rootfs -xzpf linaro-precise-ubuntu-desktop-20121124-560.tar.gz binary/boot/filesystem.dir
+
+#################UENV############################
+
+
+setenv bootcmd "fatload mmc 0 0x3000000 uImage; fatload mmc 0 0x2A00000 devicetree.dtb; bootm 0x3000000 - 0x2A00000"
+setenv bootargs "mem=500M console=tty7 console=ttyPS0,115200n8 root=/dev/mmcblk0p2 rw rootfstype=ext4 fsck.repair=yes rootwait"
+saveenv
+reset
+
+
+
